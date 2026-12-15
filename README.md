@@ -26,11 +26,11 @@ YRRP is a personal LineageOS 23.2 derivative for OnePlus 11 (`salami`), with a G
 
 - **Fold animations:** Stock, Pixel, and Duo effects. Settings enables them only when unfold configuration and a hinge-angle sensor are present.
 
-### Salami-specific
+### OPlus integrations (OnePlus 11 and OnePlus Open)
 
-- **Indoor auto-brightness tuning:** OnePlus 11 brightness curve tuned for indoor use.
-- **OnePlus Camera integration:** Stock OPlus Camera framework and application integration.
-- **OnePlus Gallery:** Stock Gallery replaces the ROM gallery and supports camera thumbnails, editing, sharing, and Google Lens.
+- **Indoor auto-brightness tuning:** Brightness curve tuned for indoor use on OnePlus 11 (`salami`) and OnePlus Open (`xueying`).
+- **OnePlus Camera integration:** Stock OPlus Camera framework and application integration on both devices.
+- **OnePlus Gallery:** Stock Gallery replaces the ROM gallery and supports camera thumbnails, editing, sharing, and Google Lens on both devices.
 
 ### Build-flavor dependent
 
