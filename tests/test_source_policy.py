@@ -26,7 +26,7 @@ class SourcePolicyTest(unittest.TestCase):
             "## Features",
             "### Available on all supported devices",
             "### Foldable-only",
-            "### Salami-specific",
+            "### OPlus integrations (OnePlus 11 and OnePlus Open)",
             "### Build-flavor dependent",
         ):
             self.assertIn(heading, text)
@@ -61,12 +61,12 @@ class SourcePolicyTest(unittest.TestCase):
             (availability, "full theming are available on every supported build"),
             (
                 availability,
-                "OnePlus Gallery requires the Salami product configuration and installed Gallery package",
+                "OnePlus Gallery requires the Salami or Xueying product configuration and installed Gallery package",
             ),
             (robotests, "including full theming"),
             (
                 robotests,
-                "Salami, non-Salami, present-package, and missing-package OnePlus Gallery behavior",
+                "Salami, Xueying, unsupported-device, present-package, and missing-package OnePlus Gallery behavior",
             ),
             (device_checks, "Full theming availability"),
             (device_checks, "OnePlus Gallery product and package detection"),
@@ -79,7 +79,7 @@ class SourcePolicyTest(unittest.TestCase):
         universal = text.split("### Available on all supported devices", 1)[1].split(
             "### Foldable-only", 1
         )[0]
-        salami = text.split("### Salami-specific", 1)[1].split(
+        salami = text.split("### OPlus integrations (OnePlus 11 and OnePlus Open)", 1)[1].split(
             "### Build-flavor dependent", 1
         )[0]
         self.assertIn("Full theming", universal)

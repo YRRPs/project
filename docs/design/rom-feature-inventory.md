@@ -50,9 +50,9 @@ Resolvers inspect installed-build facts and reuse existing eligibility logic whe
 - Fold animations reuse `YrrpFoldAnimationAvailability`. Availability requires both unfold configuration booleans and a `TYPE_HINGE_ANGLE` sensor. A non-foldable reports that its hardware does not support fold animations.
 - Ad blocking requires the primary user. A secondary user reports that only the device owner can use it.
 - Connected-client details remain available on every supported device. Blocking and client-limit controls require the platform force-disconnect capability; without it, the feature remains available and its summary explains that only connected-client details are supported.
-- Indoor auto-brightness tuning detects the Salami product configuration. Other devices report that the tuning targets OnePlus 11.
+- Indoor auto-brightness tuning detects the Salami or Xueying product configuration. Other devices report that the tuning targets OnePlus 11 and OnePlus Open.
 - OnePlus Camera integration checks the installed integration package. Missing integration reports that the device build does not include it.
-- OnePlus Gallery requires the Salami product configuration and installed Gallery package. Other devices report that Gallery targets OnePlus 11; a missing package reports that the Salami build does not include it.
+- OnePlus Gallery requires the Salami or Xueying product configuration and installed Gallery package. Other devices report that Gallery targets OnePlus 11 and OnePlus Open; a missing package reports that the build does not include it.
 - GApps integration reads `ro.yrrp.build.type`. A vanilla build reports that Google apps are not included; a GApps build reports availability.
 
 Resolvers stay independent from Android preference widgets and expose injectable dependencies for tests. A failed property, package, sensor, resource, or user probe returns **Unavailable — status could not be determined** rather than crashing Settings. A failed hotspot capability probe keeps connected-client details available and reports block and limit support as undetermined.
@@ -69,7 +69,7 @@ Update the project `README.md` with a public feature list organized as:
 
 - Available on all supported devices
 - Foldable-only
-- Salami-specific
+- OPlus integrations (OnePlus 11 and OnePlus Open)
 - Build-flavor dependent
 
 Each entry names the user-visible capability and its scope. The README does not include planned or unmerged features. Settings remains authoritative for installed-build availability; the README describes supported release scope.
@@ -90,12 +90,12 @@ Settings robotests cover:
 
 - Registry contents, grouping, and stable order
 - Universal feature availability, including full theming
-- Salami and non-Salami product behavior
+- Salami, Xueying, and unsupported-device product behavior
 - Xueying fold eligibility and missing hinge-sensor behavior
 - GApps and vanilla build types
 - Primary and secondary users
 - Present and missing OnePlus Camera integration
-- Salami, non-Salami, present-package, and missing-package OnePlus Gallery behavior
+- Salami, Xueying, unsupported-device, present-package, and missing-package OnePlus Gallery behavior
 - Hotspot connected-client details with supported and unsupported block/limit controls
 - Probe-failure fallback and reason codes
 - Navigation from **YRRPs → Misc → Features**
@@ -111,7 +111,7 @@ Run targeted tests during development, then run `m Settings`. Run compile-only `
 
 ## Acceptance criteria
 
-1. `README.md` clearly separates universal, foldable-only, Salami-specific, and build-flavor-dependent features.
+1. `README.md` clearly separates universal, foldable-only, OPlus-integration, and build-flavor-dependent features.
 2. **Settings → YRRPs → Misc → Features** opens a searchable, read-only inventory.
 3. Every shipped feature family appears exactly once with an availability result.
 4. Salami reports fold animations unavailable with a non-foldable reason.
